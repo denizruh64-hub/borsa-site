@@ -1,13 +1,33 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Borsa Takip</title>
+  <title>Borsa AI Panel</title>
 </head>
 <body style="background:black; color:white; text-align:center;">
 
-<h1>📈 Borsa Takip Panelim</h1>
+<h1>📈 Borsa AI Panel</h1>
 
-<p>Buraya ileride veri çekeceğiz</p>
+<button onclick="veriGetir()">Verileri Getir</button>
+
+<div id="sonuc"></div>
+
+<script>
+async function veriGetir() {
+  let hisseler = ["THYAO", "GARAN", "ASELS", "KRDMD"];
+
+  let sonuc = "";
+
+  hisseler.forEach(hisse => {
+    let rastgele = Math.random();
+
+    let tahmin = rastgele > 0.5 ? "🟢 AL" : "🔴 SAT";
+
+    sonuc += "<p>" + hisse + " → " + tahmin + "</p>";
+  });
+
+  document.getElementById("sonuc").innerHTML = sonuc;
+}
+</script>
 
 </body>
 </html>
